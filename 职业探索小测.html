@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#FAFDEC">
+<title>职业探索小测 · 看看你更像哪一类</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{--green:#8FCB3F;--green-dark:#5A8C1B;--green-deep:#3C5A0E;--lime-soft:#EDF8D2;
+--yellow-soft:#FFF6CC;--ink:#2F3A1C;--ink-soft:#6B7A4A;--line:#E3EFC4;}
+html,body{height:100%;}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;
+background:radial-gradient(circle at 8% -5%,#E4F7BE 0%,rgba(228,247,190,0) 46%),
+radial-gradient(circle at 100% 8%,#FFF4C2 0%,rgba(255,244,194,0) 42%),
+radial-gradient(circle at 50% 112%,#EAF7C9 0%,rgba(234,247,201,0) 52%),#FAFDEC;
+background-attachment:fixed;}
+.app{max-width:480px;margin:0 auto;padding:18px 16px calc(30px + env(safe-area-inset-bottom));min-height:100vh;}
+.fade{animation:fadeUp .38s cubic-bezier(.22,1,.36,1) both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+.card{background:#fff;border-radius:22px;padding:18px;border:2px solid var(--line);
+box-shadow:0 4px 0 #F0F7E0,0 10px 24px rgba(140,170,70,.07);margin-bottom:14px;}
+.sec-title{font-size:15.5px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+.btn{width:100%;padding:16px;border:none;border-radius:18px;font-family:inherit;font-size:17px;font-weight:800;
+color:#fff;letter-spacing:.5px;cursor:pointer;background:linear-gradient(180deg,#A8DE55,#8FCB3F);
+box-shadow:0 5px 0 #6FA82A;transition:transform .12s,box-shadow .12s;}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #6FA82A;}
+.btn.sec{background:linear-gradient(180deg,#FFE27A,#FFC93C);color:#6B4F00;box-shadow:0 5px 0 #D6A21E;}
+.btn.sec:active{box-shadow:0 2px 0 #D6A21E;}
+.ghost{width:100%;padding:14px;border-radius:16px;font-size:15px;font-weight:700;font-family:inherit;
+border:2px solid var(--line);background:#fff;color:var(--green-dark);box-shadow:0 3px 0 #EDF6D6;
+transition:transform .12s,box-shadow .12s;cursor:pointer;}
+.ghost:disabled{opacity:.35;box-shadow:none;}
+.ghost:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #EDF6D6;}
+.logo-wrap{display:flex;justify-content:center;margin:6px 0 16px;animation:floaty 3.4s ease-in-out infinite;}
+.logo{width:104px;height:104px;border-radius:32px;display:flex;align-items:center;justify-content:center;
+font-size:52px;background:linear-gradient(145deg,#F0FAD3,#FFF6CC);border:2.5px solid var(--line);
+box-shadow:0 8px 0 #EDF6D6,0 14px 30px rgba(140,170,70,.16);}
+.intro-title{text-align:center;font-size:25px;font-weight:900;letter-spacing:1.5px;color:var(--green-deep);margin-bottom:8px;}
+.intro-sub{text-align:center;font-size:14px;color:var(--ink-soft);font-weight:600;margin-bottom:22px;}
+.field{margin-bottom:14px;}.field:last-child{margin-bottom:0;}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--ink-soft);margin-bottom:6px;padding-left:4px;}
+.field input,.field select{width:100%;padding:14px 16px;border-radius:16px;border:2px solid var(--line);
+background:#fff;font-size:16px;font-family:inherit;color:var(--ink);outline:none;transition:border-color .15s;}
+.field input:focus,.field select:focus{border-color:var(--green);}
+.intro-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.intro-list li{position:relative;padding-left:22px;font-size:14px;color:#4A5A2E;line-height:1.65;}
+.intro-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:900;}
+.foot{text-align:center;font-size:12px;color:#9AA97C;margin-top:18px;line-height:1.7;padding:0 10px;}
+.admin-link{display:block;text-align:center;font-size:12px;color:#B8C49A;margin-top:14px;text-decoration:underline;cursor:pointer;}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.pill{background:var(--lime-soft);color:var(--green-dark);font-size:12.5px;font-weight:700;
+padding:6px 12px;border-radius:999px;border:1.5px solid #DDEEC0;}
+.counter{font-size:13px;color:var(--ink-soft);font-weight:700;font-variant-numeric:tabular-nums;}
+.bar{height:10px;background:#EDF6D6;border-radius:999px;overflow:hidden;margin-bottom:22px;}
+.bar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#C8E96A,#8FCB3F);
+transition:width .35s cubic-bezier(.4,0,.2,1);}
+.qtext{font-size:19.5px;font-weight:800;line-height:1.55;margin-bottom:20px;letter-spacing:.2px;}
+.opts{display:flex;flex-direction:column;gap:12px;}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;
+border:2px solid var(--line);border-radius:18px;padding:15px 16px;font-size:15.5px;font-family:inherit;
+color:var(--ink);line-height:1.5;box-shadow:0 3px 0 #EDF6D6;cursor:pointer;
+transition:transform .12s,box-shadow .12s,border-color .15s,background .15s;}
+.opt:active{transform:translateY(2px);box-shadow:0 1px 0 #EDF6D6;}
+.opt.sel{background:#F5FBE4;border-color:var(--green);box-shadow:0 3px 0 #C8E96A;}
+.badge{flex:0 0 28px;height:28px;border-radius:10px;background:var(--lime-soft);color:var(--green-dark);
+font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s;}
+.opt.sel .badge{background:var(--green);color:#fff;}
+.otext{flex:1;padding-top:1px;}
+.nav{margin-top:24px;}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 22px;text-align:center;
+border:2.5px solid var(--line);margin-bottom:16px;background:linear-gradient(160deg,#F7FDE6 0%,#FFFBE0 100%);
+box-shadow:0 8px 0 #EDF6D6,0 14px 30px rgba(140,170,70,.12);}
+.hero::before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;
+background:rgba(200,233,106,.30);top:-56px;right:-40px;}
+.hero::after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;
+background:rgba(255,216,77,.24);bottom:-46px;left:-30px;}
+.hero>*{position:relative;z-index:1;}
+.hero-who{font-size:13px;color:var(--ink-soft);font-weight:700;margin-bottom:6px;}
+.hero-emoji{font-size:56px;line-height:1;margin-bottom:10px;}
+.hero-tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--green-dark);
+background:rgba(255,255,255,.75);padding:4px 12px;border-radius:999px;margin-bottom:10px;}
+.hero-name{font-size:27px;font-weight:900;letter-spacing:1px;color:var(--green-deep);margin-bottom:6px;}
+.hero-sub{font-size:13.5px;color:var(--ink-soft);font-weight:600;}
+.hero-vibe{font-size:14px;color:#4A5A2E;margin-top:10px;line-height:1.65;}
+.radar-box{padding:4px 0 0;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--lime-soft);
+color:var(--green-dark);border:1.5px solid #DDEEC0;}
+.chip.yellow{background:var(--yellow-soft);color:#8A6A00;border-color:#F5E4A0;}
+.jobs{display:flex;flex-direction:column;gap:14px;}
+.job{display:flex;gap:10px;}
+.job .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:0 0 auto;margin-top:8px;}
+.job-body{flex:1;}
+.job-name{font-size:14.5px;font-weight:800;color:var(--ink);}
+.kind-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;
+margin-left:6px;vertical-align:middle;letter-spacing:.5px;}
+.kind-务实{background:#E8F5D0;color:#4A7A10;}
+.kind-小众{background:#FFF0CC;color:#8A6000;}
+.job-desc{font-size:13px;color:#6B7A4A;margin-top:3px;line-height:1.6;}
+.alt-box{display:flex;align-items:center;gap:14px;background:#F8FDEB;border-radius:16px;padding:14px;border:1.5px solid var(--line);}
+.alt-emoji{font-size:32px;line-height:1;}
+.alt-name{font-size:16px;font-weight:800;}
+.alt-sub{font-size:12.5px;color:var(--ink-soft);}
+.alt-tip{font-size:13px;color:#7A8A5A;margin-top:10px;line-height:1.65;}
+.tipbox{background:#F7FDE8;border:2px dashed #CFE6A8;border-radius:18px;padding:14px 16px;
+font-size:14px;line-height:1.75;color:#43561F;}
+.tipbox p+p{margin-top:8px;}
+.mini-tip{font-size:12.5px;color:#9AA97C;margin-top:12px;line-height:1.65;}
+.action-box{background:linear-gradient(135deg,#F0FAD3,#FFF6CC);border-radius:18px;padding:16px;
+border:1.5px solid #E3EFC4;font-size:14px;line-height:1.7;color:#43561F;}
+.copy-row{display:flex;gap:10px;margin-bottom:10px;}
+.copy-row .btn{flex:1;}
+.admin-wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px;}
+.admin-title{font-size:22px;font-weight:900;color:var(--green-deep);margin-bottom:6px;}
+.admin-sub{font-size:13px;color:var(--ink-soft);margin-bottom:16px;}
+textarea{width:100%;min-height:140px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);
+font-family:inherit;font-size:13px;line-height:1.6;outline:none;resize:vertical;background:#fff;}
+textarea:focus{border-color:var(--green);}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px;}
+.stat-cell{background:#F8FDEB;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;}
+.stat-cell .k{font-size:12px;color:var(--ink-soft);font-weight:700;}
+.stat-cell .v{font-size:22px;font-weight:900;color:var(--green-dark);}
+table{width:100%;border-collapse:collapse;font-size:13.5px;}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #EDF6D6;}
+th{font-size:12px;color:var(--ink-soft);font-weight:700;background:#FAFDEC;}
+td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;}
+.bar-mini{height:8px;background:#EDF6D6;border-radius:999px;overflow:hidden;min-width:60px;}
+.bar-mini>i{display:block;height:100%;background:linear-gradient(90deg,#C8E96A,#8FCB3F);border-radius:999px;}
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:rgba(60,90,14,.94);
+color:#fff;padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;
+transition:all .3s;pointer-events:none;z-index:99;max-width:88vw;text-align:center;}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   ★★★ 教师配置区 ★★★
+   ===================================================================== */
+const WEBHOOK_URL = "";   // 例：https://open.feishu.cn/open-apis/bot/v2/hook/xxxxxx
+
+/* =====================================================================
+   题库（未改动）
+   ===================================================================== */
+const QUESTIONS = [
+
+/* ---------- 定位题 ---------- */
+{type:'cat',q:'课程小组作业要分工，你更想认领哪一块？',opts:[
+  {t:'我来当组长，分工、催进度、最后把关',v:1},
+  {t:'我负责最需要动脑或者最技术的那部分',v:2},
+  {t:'我负责整理汇总、按格式提交',v:3},
+  {t:'我负责跟老师对接、协调组员',v:4}
+]},
+{type:'cat',q:'刷短视频，你更容易停下来看完哪种？',opts:[
+  {t:'猫猫狗狗、萌宠日常、养花养草小技巧',v:5},
+  {t:'手工制作、修复旧物、改装东西',v:6},
+  {t:'开店经验、副业搞钱、创业故事',v:1},
+  {t:'考证攻略、学习方法、技能提升',v:2}
+]},
+{type:'cat',q:'周末没课，你更可能干嘛？',opts:[
+  {t:'把宿舍、书桌收拾得干干净净',v:3},
+  {t:'约朋友出去逛吃、打卡、看电影',v:4},
+  {t:'去花鸟市场逛逛、看看小动物、摆弄绿植',v:5},
+  {t:'做手工、拼模型、修点小东西',v:6}
+]},
+{type:'cat',q:'班里要选个项目负责人，你更可能是？',opts:[
+  {t:'主动举手，愿意操心、拍板',v:1},
+  {t:'不当，但技术活我愿意上',v:2},
+  {t:'当个助手，帮忙整理材料、跑流程',v:3},
+  {t:'负责联络、搞气氛、拉人',v:4}
+]},
+{type:'cat',q:'学校有技能大赛或者创新创业比赛，你更想？',opts:[
+  {t:'想参加，最好自己组队当负责人',v:1},
+  {t:'想参加，专攻技术、练操作',v:2},
+  {t:'对花艺、宠物、食品、生态这类比赛更感兴趣',v:5},
+  {t:'对机器人、无人机、3D打印这类比赛更感兴趣',v:6}
+]},
+{type:'cat',q:'关于奖学金和评优，你更像哪种？',opts:[
+  {t:'会主动研究评选条件，按计划去攒',v:3},
+  {t:'靠多参加活动、跟老师同学处好关系',v:4},
+  {t:'靠养花种草、照顾小动物、做食品这类实践加分',v:5},
+  {t:'靠技能大赛、技术证书硬拼',v:6}
+]},
+{type:'cat',q:'老师手头有个任务要找人帮忙，你更想接？',opts:[
+  {t:'主动争取，想带队或者当骨干',v:1},
+  {t:'想接技术含量高的活',v:2},
+  {t:'想接整理资料、写材料这种',v:3},
+  {t:'想接对接人、跑腿联络这种',v:4}
+]},
+{type:'cat',q:'宿舍书桌上，你更可能摆什么？',opts:[
+  {t:'绿植、多肉、小盆栽',v:5},
+  {t:'模型、手办、自己做的玩意儿',v:6},
+  {t:'计划表、便签、倒计时日历',v:1},
+  {t:'专业书、笔记、错题本',v:2}
+]},
+{type:'cat',q:'兼职或者勤工助学，你更想选哪种？',opts:[
+  {t:'办公室帮忙整理材料、跑流程',v:3},
+  {t:'奶茶店、咖啡店、食堂做服务',v:4},
+  {t:'花店、宠物店、校园绿化帮忙',v:5},
+  {t:'维修铺、小工厂、动手类岗位当助手',v:6}
+]},
+{type:'cat',q:'毕业前，你最想拿到哪一样？',opts:[
+  {t:'一段带队拿结果的经历（比赛、活动、项目）',v:1},
+  {t:'一个含金量高的技能证书',v:2},
+  {t:'一份漂亮的综合测评或者评优记录',v:3},
+  {t:'一段拿得出手的实习或者兼职经历',v:4}
+]},
+{type:'cat',q:'课程项目或者比赛组队时，你更想负责哪类内容？',opts:[
+  {t:'跟花花草草、吃的喝的、小动物相关的内容',v:5},
+  {t:'跟机器、工具、动手做东西相关的内容',v:6},
+  {t:'统筹、分工、最后把关',v:1},
+  {t:'技术攻关、啃硬骨头',v:2}
+]},
+{type:'cat',q:'你更能接受哪种"累"？',opts:[
+  {t:'眼睛累——看资料、抠细节、对数据',v:3},
+  {t:'嘴累——不停跟人沟通、处理突发',v:4},
+  {t:'手累——养花养草、照顾小动物、做手工',v:5},
+  {t:'手累——操作设备、反复练手艺',v:6}
+]},
+
+/* ---------- 风格题 ---------- */
+{type:'style',q:'你更喜欢和什么打交道？',opts:[
+  {t:'人',v:'人际型'},{t:'数据和信息',v:'数据型'},
+  {t:'设备、工具、材料',v:'实物型'},{t:'点子、内容、画面',v:'创意型'}
+]},
+{type:'style',q:'你更适应哪种节奏？',opts:[
+  {t:'流程清楚、稳定可预期',v:'稳定型'},{t:'目标明确、有挑战和变化',v:'挑战型'},
+  {t:'自己安排、能发挥创意',v:'自主型'},{t:'现场走动、随时动手处理',v:'现场型'}
+]},
+{type:'style',q:'团队里你常扮演哪个？',opts:[
+  {t:'组织推进的那个人',v:'推进者'},{t:'分析出方案的那个人',v:'分析者'},
+  {t:'盯细节执行的那个人',v:'执行者'},{t:'动手解决问题的那个人',v:'动手者'}
+]},
+{type:'style',q:'你学新东西更快通过哪种方式？',opts:[
+  {t:'听讲、阅读',v:'理论学习'},{t:'实验、实训',v:'实操学习'},
+  {t:'和人交流、边试边做',v:'社交学习'},{t:'拆装、制作',v:'动手学习'}
+]},
+
+/* ---------- 约束题 ---------- */
+{type:'env',q:'你更能接受哪种工作环境？',opts:[
+  {t:'办公室为主',v:'室内办公'},{t:'学校、医院、实验室等专业场所',v:'专业室内'},
+  {t:'门店、酒店、社区、车站等面对人的场所',v:'服务现场'},{t:'车间、工地、农田、户外',v:'现场户外'}
+]},
+{type:'avoid',q:'你最不希望长期出现的是？',opts:[
+  {t:'长期出差、频繁换地点',v:'频繁出差'},{t:'高强度体力、户外日晒',v:'体力户外'},
+  {t:'高度重复、缺少变化',v:'重复劳动'},{t:'频繁社交、大量处理投诉',v:'社交压力'}
+]}
+];
+
+/* =====================================================================
+   ★★★ 职业库：54 个，全部来自《职业分类大典（2022 版）》 ★★★
+   每条都标注了《大典》编号，便于教师和学生查证
+   ===================================================================== */
+const TYPE_INFO = {
+  1:{name:'主理人型',emoji:'🧭',tagline:'天生想当"主理人"——拉人做事、把混乱理顺、对结果负责',
+     cat:'第一大类 · 负责人',
+     groups:['企事业单位负责人','社会团体负责人','民办非企业单位负责人','基金会负责人','基层群众性自治组织负责人'],
+     jobs:[
+       {n:'企业经理',kind:'务实',style:'人际型',env:'室内办公',pace:'挑战型',role:'推进者',learn:'社交学习',
+        d:'《大典》1-06-01-02。经董事会或出资人聘任、职代会选举或上级任命，领导企业日常经营，定机构、行使人事聘任权。'},
+       {n:'企业董事',kind:'小众',style:'数据型',env:'室内办公',pace:'稳定型',role:'分析者',learn:'理论学习',
+        d:'《大典》1-06-01-01。企业里具有最高决策权的董事会成员，定经营计划与投资方案，聘免经理，审议基本制度。'},
+       {n:'国有企业中国共产党组织负责人',kind:'小众',style:'人际型',env:'室内办公',pace:'稳定型',role:'推进者',learn:'理论学习',
+        d:'《大典》1-06-01-03。在国企党组织中担任领导职务，抓党建、把方向，按法定程序考察推荐中层以上管理人员。'},
+       {n:'事业单位负责人',kind:'务实',style:'人际型',env:'室内办公',pace:'稳定型',role:'推进者',learn:'理论学习',
+        d:'《大典》1-06-02-00。在教育、科技、文化、卫生等事业单位担任领导职务，定发展规划、主持制度、行使人事权。'},
+       {n:'社会团体负责人',kind:'小众',style:'人际型',env:'服务现场',pace:'挑战型',role:'推进者',learn:'社交学习',
+        d:'《大典》1-04-02-00。在学术性、联合性、经济性、慈善性社会团体中担任领导职务，召集理事会、签重要文件。'},
+       {n:'民办非企业单位负责人',kind:'小众',style:'人际型',env:'服务现场',pace:'自主型',role:'推进者',learn:'社交学习',
+        d:'《大典》1-04-03-00。在利用非国有资产举办的非营利性社会服务机构中担任领导，负责服务活动的组织与管理。'},
+       {n:'基金会负责人',kind:'小众',style:'数据型',env:'室内办公',pace:'稳定型',role:'分析者',learn:'理论学习',
+        d:'《大典》1-04-05-00。在利用捐赠财产从事公益事业的非营利法人中担任领导，召集理事会、签文件、定公益计划。'},
+       {n:'居民委员会负责人',kind:'务实',style:'人际型',env:'服务现场',pace:'稳定型',role:'执行者',learn:'社交学习',
+        d:'《大典》1-05-00-01。在居民委员会中担任领导职务，依法负责居委会日常管理，对接街道和社区居民。'},
+       {n:'村民委员会负责人',kind:'务实',style:'人际型',env:'现场户外',pace:'稳定型',role:'执行者',learn:'社交学习',
+        d:'《大典》1-05-00-02。在村民委员会中担任领导职务，依法负责村委会日常管理，是乡村振兴最基层的带头人。'}
+     ],
+     advice:'这周主动接一次小组长、社团负责人或活动主理人——看看自己是享受统筹全局，还是更喜欢专注做一件事。'},
+
+  2:{name:'专业玩家型',emoji:'🔬',tagline:'更相信"专业"的力量——靠懂行吃饭，越钻越值钱',
+     cat:'第二大类 · 专业技术人员',
+     groups:['工程技术人员','数字技术工程技术人员','卫生专业技术人员','农业技术人员','经济和金融专业人员'],
+     jobs:[
+       {n:'机器人工程技术人员',kind:'务实',style:'实物型',env:'现场户外',pace:'现场型',role:'动手者',learn:'实操学习',signal:'制造',
+        d:'《大典》2-02-38-10。研究机器人结构、控制、感知技术，设计集成机器人系统与产品，智能制造和服务机器人企业都缺。'},
+       {n:'智能制造工程技术人员',kind:'务实',style:'实物型',env:'现场户外',pace:'现场型',role:'动手者',learn:'实操学习',signal:'制造',
+        d:'《大典》2-02-38-05。研究智能制造技术，设计、安装、调试智能制造装备与生产线，是制造业数字化升级的核心岗位。'},
+       {n:'数据分析处理工程技术人员',kind:'务实',style:'数据型',env:'室内办公',pace:'稳定型',role:'分析者',learn:'理论学习',
+        d:'《大典》2-02-30-09。做数据规划、采集、管理、分析，设计优化数据库，做数据挖掘和决策支持，各行各业都在招。'},
+       {n:'宠物医师',kind:'小众',style:'实物型',env:'专业室内',pace:'稳定型',role:'动手者',learn:'实操学习',signal:'农林',
+        d:'《大典》2-03-06-03。诊断治疗宠物疾病，做化验影像穿刺等检查，开处方、指导用药，宠物经济里最专业的稀缺岗位。'},
+       {n:'心理咨询师',kind:'务实',style:'人际型',env:'专业室内',pace:'稳定型',role:'分析者',learn:'社交学习',
+        d:'《大典》2-07-10-03。与来访者交谈了解心理状况，分析诱因，做心理测评与疏导，学校、医院、社区都需要。'},
+       {n:'园艺技术人员',kind:'务实',style:'实物型',env:'现场户外',pace:'现场型',role:'动手者',learn:'实操学习',signal:'农林',
+        d:'《大典》2-03-04-00。做园艺植物种质资源、遗传育种、栽培管理、采后处理与质量检测，园林和农业企业都用得上。'},
+       {n:'影像技师',kind:'务实',style:'实物型',env:'专业室内',pace:'稳定型',role:'执行者',learn:'实操学习',
+        d:'《大典》2-05-07-01。操作X线、CT、磁共振、超声等医学成像设备，为患者提供影像，并做设备质量控制检测。'},
+       {n:'工业设计工程技术人员',kind:'小众',style:'创意型',env:'室内办公',pace:'自主型',role:'分析者',learn:'理论学习',signal:'制造',
+        d:'《大典》2-02-34-02。研究产品功能、结构、形态与包装的设计技术，把创意转化成可生产的工程方案，制造业刚需。'},
+       {n:'虚拟现实工程技术人员',kind:'小众',style:'创意型',env:'室内办公',pace:'自主型',role:'分析者',learn:'理论学习',
+        d:'《大典》2-02-38-07。用虚拟现实引擎做产品策划、设计、编码、测试与维护，文旅、教育、工业仿真都有应用。'}
+     ],
+     advice:'这周挑一个你好奇的职业，搜它的日常vlog或从业者访谈——看看真实状态是不是你想的那样。'},
+
+  3:{name:'秩序控型',emoji:'📋',tagline:'让事情"稳稳落地"的人——靠谱、细致、有秩序感',
+     cat:'第三大类 · 办事人员和有关人员',
+     groups:['行政事务处理人员','行政业务办理人员','社区和村镇工作人员','法律事务及辅助人员','安全和消防及辅助人员'],
+     jobs:[
+       {n:'秘书',kind:'务实',style:'人际型',env:'室内办公',pace:'稳定型',role:'执行者',learn:'社交学习',
+        d:'《大典》3-01-02-02。处理公文信函、安排会议、接待来访、管理文件档案，辅助上级决策，是单位运转的枢纽岗。'},
+       {n:'速录师',kind:'小众',style:'数据型',env:'室内办公',pace:'稳定型',role:'执行者',learn:'实操学习',
+        d:'《大典》3-01-02-06。用速录设备同声记录会议、庭审、采访，即时整理成电子文本，手速要求极高，小众但收入稳。'},
+       {n:'政务服务办事员',kind:'务实',style:'人际型',env:'服务现场',pace:'稳定型',role:'执行者',learn:'理论学习',
+        d:'《大典》3-01-01-02。在政务大厅做咨询引导、材料初审、帮办代办、跨域通办，是考编和进社区的热门起点。'},
+       {n:'统计调查员',kind:'务实',style:'数据型',env:'现场户外',pace:'稳定型',role:'分析者',learn:'实操学习',
+        d:'《大典》3-01-01-03。制订调查方案，实地采集社会经济信息，分类整理调查资料，政府统计和调研公司的基础岗。'},
+       {n:'村和社区工作者',kind:'务实',style:'人际型',env:'服务现场',pace:'挑战型',role:'推进者',learn:'社交学习',
+        d:'《大典》3-01-04-01。做村和社区党建、治理、服务，掌握社情民意，组织基层群众自治，协助办理政务。'},
+       {n:'城市管理网格员',kind:'小众',style:'人际型',env:'现场户外',pace:'稳定型',role:'执行者',learn:'实操学习',
+        d:'《大典》3-01-04-02。用网格化管理系统巡查市政设施、市容环境、社会管理问题，核实上报并协助处置。'},
+       {n:'劳动保障协理员',kind:'务实',style:'人际型',env:'服务现场',pace:'稳定型',role:'执行者',learn:'社交学习',
+        d:'《大典》3-01-04-03。在街道社区做就业社保政策宣传、就业失业登记、城乡居民养老保险、劳动维权服务。'},
+       {n:'调解员',kind:'小众',style:'人际型',env:'室内办公',pace:'稳定型',role:'分析者',learn:'社交学习',
+        d:'《大典》3-03-01-03。在人民调解、行政调解、行业调解组织中排查矛盾、疏导当事人达成调解协议，做纠纷登记与档案管理。'},
+       {n:'消防安全管理员',kind:'务实',style:'实物型',env:'现场户外',pace:'稳定型',role:'执行者',learn:'实操学习',
+        d:'《大典》3-02-03-04。在机关、团体、企事业单位做日常消防安全管理，制订制度预案、巡查隐患、组织初起火灾扑救和疏散。'}
+     ],
+     advice:'这周试着做一次会议记录、活动统筹或资料整理——看看自己是否享受"把事做漂亮"的感觉。'},
+
+  4:{name:'氛围组型',emoji:'🤝',tagline:'天生适合"和人打交道"——氛围好、体验感强、故事多',
+     cat:'第四大类 · 社会生产服务和生活服务人员',
+     groups:['住宿和餐饮服务人员','居民服务人员','健康、体育和休闲服务人员','文化和教育服务人员','租赁和商务服务人员'],
+     jobs:[
+       {n:'咖啡师',kind:'务实',style:'实物型',env:'服务现场',pace:'稳定型',role:'动手者',learn:'实操学习',
+        d:'《大典》4-03-02-08。鉴别拼配咖啡豆，用咖啡设备焙炒、制作、调配咖啡与饮品，还能做轻食，是能带一辈子的手艺。'},
+       {n:'调饮师',kind:'务实',style:'创意型',env:'服务现场',pace:'自主型',role:'动手者',learn:'实操学习',
+        d:'《大典》4-03-02-10。以水果、奶、茶叶等为原料，设计配方和工艺，调制口味多元的饮品，新茶饮品牌的核心岗位。'},
+       {n:'宠物美容师',kind:'务实',style:'实物型',env:'服务现场',pace:'稳定型',role:'动手者',learn:'实操学习',signal:'农林',
+        d:'《大典》4-10-07-03。给宠物做清洁养护、毛发修剪、造型设计、染色束发，手艺好就能积累回头客，宠物经济最稳的手艺岗。'},
+       {n:'宠物驯导师',kind:'小众',style:'实物型',env:'专业室内',pace:'自主型',role:'分析者',learn:'实操学习',signal:'农林',
+        d:'《大典》4-10-07-02。训练培养宠物良好习性，纠正拆家乱叫等不良行为，也做赛犬和犬防训练，养宠家庭越来越需要。'},
+       {n:'民宿管家',kind:'小众',style:'人际型',env:'服务现场',pace:'自主型',role:'推进者',learn:'社交学习',
+        d:'《大典》4-14-06-02。策划当地自然人文体验活动，受理预订、接待住宿餐饮、检查服务质量、控制运维成本，慢节奏、故事多。'},
+       {n:'婚礼策划师',kind:'小众',style:'创意型',env:'服务现场',pace:'挑战型',role:'推进者',learn:'社交学习',
+        d:'《大典》4-10-05-02。做婚礼庆典方案创意策划、人财物统筹，安排主持摄影花艺化妆团队，现场调度，又累又有成就感。'},
+       {n:'全媒体运营师',kind:'务实',style:'创意型',env:'室内办公',pace:'挑战型',role:'推进者',learn:'理论学习',
+        d:'《大典》4-13-01-05。用数据分析做媒介和受众匹配，策划加工文字声音影像内容，精准分发传播，建全媒体传播矩阵。'},
+       {n:'研学旅行指导师',kind:'小众',style:'人际型',env:'现场户外',pace:'挑战型',role:'推进者',learn:'社交学习',
+        d:'《大典》4-13-04-04。策划制订实施研学旅行方案，开发活动项目，组织指导研学体验，保障安全，教育和文旅交叉的新职业。'},
+       {n:'健康照护师',kind:'务实',style:'人际型',env:'专业室内',pace:'稳定型',role:'执行者',learn:'实操学习',
+        d:'《大典》4-14-01-03。在家庭、医院、社区、长护机构照护老人孕产妇婴幼儿病患，做健康观察、生活照料和康复辅助。'}
+     ],
+     advice:'这周去一家喜欢的店做几天兼职，或者帮朋友策划一次活动——感受一下"服务"的真实节奏。'},
+
+  5:{name:'自然治愈型',emoji:'🌱',tagline:'和自然、动物有天然的连接——治愈、慢节奏、心流多',
+     cat:'第五大类 · 农、林、牧、渔业生产及辅助人员',
+     groups:['农业生产人员','农业生产服务人员','畜牧业生产人员','动植物疫病防治人员','农机化服务人员'],
+     jobs:[
+       {n:'农艺工',kind:'务实',style:'实物型',env:'现场户外',pace:'现场型',role:'动手者',learn:'实操学习',signal:'农林',
+        d:'《大典》5-01-02-01。用耕作灌溉农机具耕整土壤、培育种苗、播种移栽、中耕除草、浇水施肥、收割采摘，大田生产的主力。'},
+       {n:'园艺工',kind:'务实',style:'实物型',env:'现场户外',pace:'现场型',role:'动手者',learn:'实操学习',signal:'农林',
+        d:'《大典》5-01-02-02。用农机具和设施改良园地土壤，栽培收获蔬菜花卉果树等园艺作物，做清洗分级包装，设施农业常用。'},
+       {n:'农业技术员',kind:'务实',style:'人际型',env:'现场户外',pace:'现场型',role:'执行者',learn:'实操学习',signal:'农林',
+        d:'《大典》5-05-01-01。采集处理农林牧渔技术信息，指导农户选品种、配肥料、防病虫害，推广标准化生产技术。'},
+       {n:'农业经理人',kind:'务实',style:'人际型',env:'现场户外',pace:'挑战型',role:'推进者',learn:'社交学习',signal:'农林',
+        d:'《大典》5-05-01-02。在农民专业合作社等农业经济组织中，做生产组织、设备作业、技术支持、产品加工与销售管理。'},
+       {n:'农业数字化技术员',kind:'小众',style:'数据型',env:'现场户外',pace:'自主型',role:'分析者',learn:'理论学习',signal:'农林',
+        d:'《大典》5-05-01-03。做农业生产农村生活数字化技术应用推广，提供数字化解决方案，指导数字乡村建设。'},
+       {n:'动物疫病防治员',kind:'务实',style:'实物型',env:'现场户外',pace:'现场型',role:'执行者',learn:'实操学习',signal:'农林',
+        d:'《大典》5-05-02-03。编制实施动物免疫方案，接种疫苗、消毒杀菌、驱虫，采集送检样本，协助处置疫情。'},
+       {n:'家畜饲养员',kind:'务实',style:'实物型',env:'现场户外',pace:'稳定型',role:'动手者',learn:'实操学习',signal:'农林',
+        d:'《大典》5-03-02-01。操作供料设备和圈养设施饲喂家畜，放牧调教草食家畜，挤奶、收毛绒、助产护理仔畜。'},
+       {n:'中药材种植员',kind:'小众',style:'实物型',env:'现场户外',pace:'稳定型',role:'动手者',learn:'实操学习',signal:'农林',
+        d:'《大典》5-01-02-05。鉴别中药材种子种苗真伪优劣，选种育苗、播种栽插、田间管理、防治病虫害，适时采收并产地加工。'},
+       {n:'农机驾驶操作员',kind:'务实',style:'实物型',env:'现场户外',pace:'现场型',role:'动手者',learn:'实操学习',signal:'农林',
+        d:'《大典》5-05-05-01。操作拖拉机、联合收割机等做耕整地、种植施肥、排灌植保、收获和收获后处理，现代农业的机械手。'}
+     ],
+     advice:'这周先从养一盆植物、做一次宠物义工或逛一次花市开始——看看自己是真喜欢还是一时新鲜。'},
+
+  6:{name:'手作匠心型',emoji:'🔧',tagline:'"用手思考"的人——看得见摸得着，做出来就是作品',
+     cat:'第六大类 · 生产制造及有关人员',
+     groups:['机械制造基础加工人员','生产辅助人员','电气机械和器材制造人员','计算机、通信和其他电子设备制造人员','建筑施工人员'],
+     jobs:[
+       {n:'工业机器人系统运维员',kind:'务实',style:'实物型',env:'现场户外',pace:'现场型',role:'动手者',learn:'实操学习',signal:'制造',
+        d:'《大典》6-31-07-01。检查诊断工业机器人本体、末端执行器、电控与驱动系统，做零位校准、防尘换油，分析排除故障。'},
+       {n:'工业机器人系统操作员',kind:'务实',style:'实物型',env:'现场户外',pace:'现场型',role:'动手者',learn:'实操学习',signal:'制造',
+        d:'《大典》6-31-07-03。用示教器和操作面板，对工业机器人工作站做装配、编程、调试、参数设定，监控运行处理异常。'},
+       {n:'增材制造设备操作员',kind:'务实',style:'实物型',env:'专业室内',pace:'现场型',role:'动手者',learn:'实操学习',signal:'制造',
+        d:'《大典》6-18-01-13。安装调试3D打印设备并操作生产，做设备运行管理、故障排查、维修保养，还给客户做操作培训。'},
+       {n:'车工',kind:'务实',style:'实物型',env:'现场户外',pace:'稳定型',role:'动手者',learn:'实操学习',signal:'制造',
+        d:'《大典》6-18-01-01。操作车床做工件旋转表面切削，装夹找正、选刀磨刀、编程对刀、检验精度，数控车工和普通车工都算。'},
+       {n:'电工',kind:'务实',style:'实物型',env:'现场户外',pace:'稳定型',role:'执行者',learn:'实操学习',signal:'制造',
+        d:'《大典》6-31-01-03。用工具仪表安装调试维护电气设备和线路，架设配电线路，做大中小修，更换零部件，持证上岗需求稳。'},
+       {n:'无人机装调检修工',kind:'小众',style:'实物型',env:'现场户外',pace:'现场型',role:'动手者',learn:'实操学习',signal:'制造',
+        d:'《大典》6-23-03-15。选型装配无人机整机，用调试软件联调测试，检测诊断各系统故障并维修，低空经济的基础技术岗。'},
+       {n:'光伏组件制造工',kind:'小众',style:'实物型',env:'专业室内',pace:'稳定型',role:'执行者',learn:'实操学习',signal:'制造',
+        d:'《大典》6-24-02-04。焊接电池片，敷设玻璃EVA背板，层压封装、装边框，测试组件电性能和安全性能，新能源制造的入门岗。'},
+       {n:'贵金属首饰制作工',kind:'小众',style:'创意型',env:'专业室内',pace:'自主型',role:'动手者',learn:'动手学习',signal:'制造',
+        d:'《大典》6-09-03-15。把贵金属加工成首饰和摆件，会倒模、錾刻、镶嵌、抛光、电镀，进品牌工厂或做定制都行。'},
+       {n:'工艺品雕刻工',kind:'小众',style:'创意型',env:'专业室内',pace:'自主型',role:'动手者',learn:'动手学习',signal:'制造',
+        d:'《大典》6-09-03-01。用专用工具切割加工玉料、石材、木竹材等，手工雕刻或雕琢，打磨抛光，是越老越值钱的手艺。'}
+     ],
+     advice:'这周找一个手工或制作类的社团、工坊，亲手做一件东西——看看是否享受那个过程。'}
+};
+
+const ENV_TIP={'室内办公':'你更适应室内办公环境：行政、财务、IT、设计、文字类岗位会让你更舒服。',
+'专业室内':'你更喜欢学校、医院、实验室这类专业场所：专业技术类方向会更贴合你。',
+'服务现场':'你偏好面对人的现场：销售、运营、门店、活动、社区类岗位更容易让你有状态。',
+'现场户外':'你更待得住车间、工地、农田和户外现场：制造、农林、施工、设备类方向值得优先看。'};
+const AVOID_TIP={'频繁出差':'提醒：你不太喜欢长期出差和频繁换地点，选岗时留意一下出差比例。',
+'体力户外':'提醒：尽量避开高强度体力、长期户外日晒的岗位。',
+'重复劳动':'提醒：高度重复、缺少变化的工作容易消耗你，优先选有成长曲线和挑战的岗位。',
+'社交压力':'提醒：频繁社交、大量处理投诉的岗位可能让你疲惫，可优先选偏专业、偏执行的岗位。'};
+
+/* =====================================================================
+   状态 & 工具
+   ===================================================================== */
+const app=document.getElementById('app');
+const toastEl=document.getElementById('toast');
+let autoTimer=null;
+const state={name:'',major:'',answers:new Array(QUESTIONS.length).fill(-1),idx:0};
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(toastEl._t);toastEl._t=setTimeout(()=>toastEl.classList.remove('on'),2200);}
+
+/* =====================================================================
+   六边形雷达图 —— 顶点直接显示该类型得分
+   ===================================================================== */
+function buildRadar(scores){
+  const cx=150,cy=158,R=88,n=6;
+  const labels=['管理','专业','办事','服务','农林','制造'];
+  const emojis=['🧭','🔬','📋','🤝','🌱','🔧'];
+
+  let grid='';
+  [0.25,0.5,0.75,1].forEach(lv=>{
+    const pts=[];
+    for(let i=0;i<n;i++){const a=-Math.PI/2+i*Math.PI/3;pts.push((cx+R*lv*Math.cos(a)).toFixed(1)+','+(cy+R*lv*Math.sin(a)).toFixed(1));}
+    grid+=`<polygon points="${pts.join(' ')}" fill="${lv===1?'rgba(237,248,210,.45)':'none'}" stroke="#E3EFC4" stroke-width="1"/>`;
+  });
+
+  let axes='';
+  for(let i=0;i<n;i++){
+    const a=-Math.PI/2+i*Math.PI/3;
+    axes+=`<line x1="${cx}" y1="${cy}" x2="${(cx+R*Math.cos(a)).toFixed(1)}" y2="${(cy+R*Math.sin(a)).toFixed(1)}" stroke="#E3EFC4" stroke-width="1"/>`;
+  }
+
+  const dp=[];
+  for(let i=0;i<n;i++){
+    const a=-Math.PI/2+i*Math.PI/3;
+    const v=Math.max(scores[i+1],0.6)/8;
+    dp.push((cx+R*v*Math.cos(a)).toFixed(1)+','+(cy+R*v*Math.sin(a)).toFixed(1));
+  }
+
+  let dots='';
+  dp.forEach(p=>{const[x,y]=p.split(',');dots+=`<circle cx="${x}" cy="${y}" r="4" fill="#8FCB3F" stroke="#fff" stroke-width="2"/>`;});
+
+  let labs='';
+  for(let i=0;i<n;i++){
+    const a=-Math.PI/2+i*Math.PI/3;
+    const lx=cx+(R+26)*Math.cos(a);
+    const ly=cy+(R+26)*Math.sin(a);
+    const s=scores[i+1];
+    labs+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="11.5" font-weight="800" fill="#5A8C1B">${emojis[i]}${labels[i]}<tspan fill="#8FCB3F" font-size="13" font-weight="900"> ${s}</tspan></text>`;
+  }
+
+  return `<div class="radar-box"><svg viewBox="0 0 300 320" style="width:100%;max-width:340px;display:block;margin:0 auto;">
+  ${grid}${axes}
+  <polygon points="${dp.join(' ')}" fill="rgba(143,203,63,.34)" stroke="#8FCB3F" stroke-width="2.5" stroke-linejoin="round"/>
+  ${dots}${labs}</svg></div>`;
+}
+
+/* =====================================================================
+   信号收集 + 差异化挑 3 个
+   ===================================================================== */
+function collectSignals(){
+  const idx = {style:12, pace:13, role:14, learn:15, env:16, avoid:17};
+  const get = (i) => state.answers[i] >= 0 ? QUESTIONS[i].opts[state.answers[i]].v : null;
+
+  const sig = {
+    style: get(idx.style),
+    pace:  get(idx.pace),
+    role:  get(idx.role),
+    learn: get(idx.learn),
+    env:   get(idx.env),
+    avoid: get(idx.avoid),
+    tags:  []
+  };
+
+  const tagRules = [
+    {qIdx:1, map:{0:'农林', 1:'制造'}},
+    {qIdx:2, map:{2:'农林', 3:'制造'}},
+    {qIdx:4, map:{2:'农林', 3:'制造'}},
+    {qIdx:7, map:{0:'农林', 1:'制造'}},
+    {qIdx:10,map:{0:'农林', 1:'制造'}}
+  ];
+  tagRules.forEach(rule=>{
+    const a = state.answers[rule.qIdx];
+    if(a >= 0 && rule.map[a]) sig.tags.push(rule.map[a]);
+  });
+  return sig;
+}
+
+function matchScore(job, sig){
+  let s = 0;
+  if(job.style === sig.style) s += 3;
+  if(job.env   === sig.env)   s += 3;
+  if(job.pace  === sig.pace)  s += 2;
+  if(job.role  === sig.role)  s += 2;
+  if(job.learn === sig.learn) s += 1;
+
+  const avoidMap = {
+    '频繁出差': {key:'env', val:'现场户外', p:-4},
+    '体力户外': {key:'env', val:'现场户外', p:-4},
+    '重复劳动': {key:'pace', val:'稳定型', p:-3},
+    '社交压力': {key:'env', val:'服务现场', p:-4}
+  };
+  const rule = avoidMap[sig.avoid];
+  if(rule && job[rule.key] === rule.val) s += rule.p;
+
+  if(job.signal && sig.tags.includes(job.signal)) s += 2;
+  return s;
+}
+
+function pickTop3(typeKey, sig){
+  const pool = TYPE_INFO[typeKey].jobs
+    .map(job => Object.assign({}, job, {score: matchScore(job, sig)}))
+    .sort((a,b) => b.score - a.score);
+
+  const picked = [pool[0]];
+  const firstKind = pool[0].kind;
+  const second = pool.find(j => j.kind !== firstKind);
+  if(second) picked.push(second);
+  for(const job of pool){
+    if(picked.length >= 3) break;
+    if(!picked.includes(job)) picked.push(job);
+  }
+  picked.sort((a,b) => b.score - a.score);
+  return picked;
+}
+
+function buildReportText(r, top3){
+  const p=TYPE_INFO[r.ranked[0].k], s=TYPE_INFO[r.ranked[1].k];
+  const jobs=top3.map(j=>j.n).join('、');
+  return `【职业探索小测】${state.name||'匿名'}|${state.major||'未填'}|主类型:${p.name}|代码:${r.ranked[0].k}|备选:${s.name}|职业:${jobs}`;
+}
+function sendWebhook(text){
+  if(!WEBHOOK_URL) return;
+  let body;
+  if(/feishu|larksuite/i.test(WEBHOOK_URL)){
+    body={msg_type:'text',content:{text}};
+  }else{
+    body={msgtype:'text',text:{content:text}};
+  }
+  fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(()=>{});
+}
+
+/* =====================================================================
+   首页
+   ===================================================================== */
+function renderIntro(){
+  app.innerHTML=`
+  <div class="fade">
+    <div class="logo-wrap"><div class="logo">🌱</div></div>
+    <h1 class="intro-title">职业探索小测</h1>
+    <p class="intro-sub">18 道小题 · 约 3 分钟 · 看看你更像哪一类</p>
+    <div class="card">
+      <div class="field">
+        <label>昵称 / 姓名（选填）</label>
+        <input id="nameInput" placeholder="怎么称呼你？" maxlength="12">
+      </div>
+      <div class="field">
+        <label>专业 / 班级（选填）</label>
+        <input id="majorInput" placeholder="例如：智能制造 2班" maxlength="20">
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec-title">🎯 这个小测会做什么</div>
+      <ul class="intro-list">
+        <li>根据你的选择，匹配《职业分类大典（2022 版）》里的 1 个主类型</li>
+        <li>用一张六边形雷达图，看你在六大类型上的得分分布</li>
+        <li>从大典收录的真实职业里，挑 3 个最贴你的，方便直接去搜</li>
+      </ul>
+    </div>
+    <button class="btn" id="startBtn">开始探索 →</button>
+    <p class="foot">本测试仅用于课程自我探索，不等同于专业职业测评，结果仅供参考。</p>
+    <span class="admin-link" id="adminLink">教师端 · 查看班级统计</span>
+  </div>`;
+
+  document.getElementById('startBtn').addEventListener('click',()=>{
+    state.name=document.getElementById('nameInput').value.trim();
+    state.major=document.getElementById('majorInput').value.trim();
+    state.answers=new Array(QUESTIONS.length).fill(-1);
+    state.idx=0;
+    renderQuiz();
+  });
+  document.getElementById('adminLink').addEventListener('click',()=>{location.href='?admin=1';});
+}
+
+/* =====================================================================
+   答题页
+   ===================================================================== */
+function renderQuiz(){
+  const q=QUESTIONS[state.idx], sel=state.answers[state.idx];
+  const L=['A','B','C','D'];
+  const pct=Math.round(state.idx/QUESTIONS.length*100);
+  app.innerHTML=`
+  <div class="fade">
+    <div class="topbar">
+      <span class="pill">第 ${state.idx+1} / ${QUESTIONS.length} 题</span>
+      <span class="counter">${pct}%</span>
+    </div>
+    <div class="bar"><i style="width:${Math.max(pct,4)}%"></i></div>
+    <h2 class="qtext">${q.q}</h2>
+    <div class="opts">
+      ${q.opts.map((o,i)=>`
+        <button class="opt${sel===i?' sel':''}" data-i="${i}">
+          <span class="badge">${L[i]}</span>
+          <span class="otext">${o.t}</span>
+        </button>`).join('')}
+    </div>
+    <div class="nav"><button class="ghost" id="prevBtn"${state.idx===0?' disabled':''}>← 上一题</button></div>
+  </div>`;
+
+  const btns=app.querySelectorAll('.opt');
+  btns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const i=+btn.dataset.i;
+      btns.forEach(b=>b.classList.toggle('sel',b===btn));
+      state.answers[state.idx]=i;
+      clearTimeout(autoTimer);
+      autoTimer=setTimeout(()=>{
+        if(state.idx<QUESTIONS.length-1){state.idx++;renderQuiz();}
+        else{renderResult();}
+      },300);
+    });
+  });
+  document.getElementById('prevBtn').addEventListener('click',()=>{
+    clearTimeout(autoTimer);
+    if(state.idx>0){state.idx--;renderQuiz();}
+  });
+}
+
+/* =====================================================================
+   计分
+   ===================================================================== */
+function calcResult(){
+  const cat={1:0,2:0,3:0,4:0,5:0,6:0}, style={};
+  let env=null,avoid=null;
+  QUESTIONS.forEach((q,i)=>{
+    const a=state.answers[i]; if(a<0) return;
+    const v=q.opts[a].v;
+    if(q.type==='cat') cat[v]++;
+    else if(q.type==='style') style[v]=(style[v]||0)+1;
+    else if(q.type==='env') env=v;
+    else if(q.type==='avoid') avoid=v;
+  });
+  const ranked=Object.keys(cat).map(k=>({k:+k,s:cat[k]})).sort((a,b)=>b.s-a.s);
+  const styleSorted=Object.keys(style).map(k=>({k,s:style[k]})).sort((a,b)=>b.s-a.s);
+  return {cat,ranked,diff:ranked[0].s-ranked[1].s,styleSorted,env,avoid};
+}
+
+/* =====================================================================
+   结果页
+   ===================================================================== */
+function renderResult(){
+  const r=calcResult();
+  const primary=TYPE_INFO[r.ranked[0].k], secondary=TYPE_INFO[r.ranked[1].k];
+  const styleNames=r.styleSorted.slice(0,3).map(s=>s.k);
+  const who=state.name?`${esc(state.name)} 的探索结果`:'你的探索结果';
+
+  const sig = collectSignals();
+  const top3 = pickTop3(r.ranked[0].k, sig);
+  const report = buildReportText(r, top3);
+
+  app.innerHTML=`
+  <div class="fade">
+    <div class="hero">
+      <div class="hero-who">${who}</div>
+      <div class="hero-emoji">${primary.emoji}</div>
+      <div class="hero-tag">你的主类型</div>
+      <div class="hero-name">${primary.name}</div>
+      <div class="hero-sub">${primary.cat}</div>
+      <div class="hero-vibe">${primary.tagline}</div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">🕸 六大类型分布图</div>
+      ${buildRadar(r.cat)}
+      <p class="mini-tip" style="text-align:center;">顶点数字为该项得分（每类满分 8 分），离中心越远倾向越明显</p>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">🌟 你可以探索的方向</div>
+      <div class="chips">${primary.groups.map(g=>`<span class="chip">${g}</span>`).join('')}</div>
+      <p class="mini-tip">以上均为《职业分类大典（2022 版）》中的中类名称。</p>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">💼 先去搜一搜这 3 个职业</div>
+      <div class="jobs">
+        ${top3.map(j=>`
+          <div class="job"><span class="dot"></span>
+            <div class="job-body">
+              <div class="job-name">${j.n}<span class="kind-tag kind-${j.kind}">${j.kind}</span></div>
+              <div class="job-desc">${j.d}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+      <p class="mini-tip">这 3 个都出自《大典》主类型下的 9 个真实职业，结合你刚才的风格、环境、避坑和农林/制造倾向差异化挑选。</p>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">🔎 你的备选类型</div>
+      <div class="alt-box">
+        <div class="alt-emoji">${secondary.emoji}</div>
+        <div>
+          <div class="alt-name">${secondary.name}</div>
+          <div class="alt-sub">${secondary.cat}</div>
+        </div>
+      </div>
+      <p class="alt-tip">${r.diff<=1?'你的前两名分数非常接近，这两类都值得去了解——可以各找一个实践机会对比看看。':'如果主类型还在犹豫，也可以先把这一类作为第二探索方向。'}</p>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">🧩 你的工作风格</div>
+      <div class="chips">${styleNames.map(s=>`<span class="chip yellow">${s}</span>`).join('')}</div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">🌤 环境与提醒</div>
+      <div class="tipbox">
+        <p>${ENV_TIP[r.env]||'你还没有选择工作环境偏好。'}</p>
+        <p>${AVOID_TIP[r.avoid]||''}</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">🚀 这周就可以试试</div>
+      <div class="action-box">${primary.advice}</div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">📤 提交给老师</div>
+      <div class="copy-row">
+        <button class="btn sec" id="copyBtn">复制我的结果</button>
+      </div>
+      <button class="ghost" id="againBtn">再测一次</button>
+      <p class="mini-tip">复制后粘贴到班级群或老师发的在线表格即可。${WEBHOOK_URL?'（已开启自动上报，点击复制后也会自动提交）':''}</p>
+    </div>
+
+    <p class="foot">本结果用于课程自我探索，不等同于专业职业测评。<br>职业名称依据《中华人民共和国职业分类大典（2022 年版）》社会公示稿。</p>
+  </div>`;
+
+  document.getElementById('copyBtn').addEventListener('click',async()=>{
+    try{
+      await navigator.clipboard.writeText(report);
+      toast('已复制，去粘贴给老师吧 ✓');
+    }catch(e){
+      const ta=document.createElement('textarea');
+      ta.value=report;document.body.appendChild(ta);ta.select();
+      document.execCommand('copy');document.body.removeChild(ta);
+      toast('已复制，去粘贴给老师吧 ✓');
+    }
+    sendWebhook(report);
+  });
+  document.getElementById('againBtn').addEventListener('click',()=>{
+    state.idx=0;state.answers=new Array(QUESTIONS.length).fill(-1);
+    renderIntro();window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  if(WEBHOOK_URL){sendWebhook(report);}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* =====================================================================
+   教师端统计页
+   ===================================================================== */
+function renderAdmin(){
+  document.body.innerHTML=`<div class="admin-wrap">
+    <h1 class="admin-title">📊 班级统计面板</h1>
+    <p class="admin-sub">把学生粘贴给你的结果文本全部粘进下面（每行一条，顺序不限），点"统计"即可。</p>
+
+    <div class="card">
+      <div class="sec-title">① 粘贴学生提交数据</div>
+      <textarea id="rawInput" placeholder="例如：
+【职业探索小测】张三|智能制造2班|主类型:手作匠心型|代码:6|备选:专业玩家型|职业:工业机器人系统运维员、增材制造设备操作员、电工
+【职业探索小测】李四|智能制造2班|主类型:专业玩家型|代码:2|备选:手作匠心型|职业:机器人工程技术人员、宠物医师、虚拟现实工程技术人员"></textarea>
+      <div style="display:flex;gap:10px;margin-top:12px;">
+        <button class="btn" id="statBtn" style="flex:1;">开始统计</button>
+        <button class="ghost" id="clearBtn" style="flex:0 0 100px;">清空</button>
+      </div>
+    </div>
+
+    <div id="resultArea"></div>
+
+    <p class="foot" style="margin-top:20px;">提示：本页数据只在你本地计算，不会上传。<br>如需实时接收，请在源码顶部配置 WEBHOOK_URL。</p>
+    <span class="admin-link" id="backLink">← 返回学生端</span>
+  </div>`;
+
+  document.getElementById('clearBtn').addEventListener('click',()=>{
+    document.getElementById('rawInput').value='';
+    document.getElementById('resultArea').innerHTML='';
+  });
+  document.getElementById('backLink').addEventListener('click',()=>{location.href=location.pathname;});
+  document.getElementById('statBtn').addEventListener('click',()=>{
+    const raw=document.getElementById('rawInput').value;
+    const lines=raw.split('\n').map(l=>l.trim()).filter(Boolean);
+    const records=[];
+    lines.forEach(line=>{
+      const c=line.match(/代码[:：]\s*([1-6])/);
+      const j=line.match(/职业[:：]\s*([^|｜]+)/);
+      if(!c) return;
+      records.push({
+        type:parseInt(c[1],10),
+        jobs: j? j[1].split(/[、,，]/).map(s=>s.trim()).filter(Boolean):[]
+      });
+    });
+
+    const area=document.getElementById('resultArea');
+    if(!records.length){
+      area.innerHTML='<div class="card"><div class="tipbox">没有解析到有效数据，请检查格式是否包含"代码:6"这类字段。</div></div>';
+      return;
+    }
+
+    const typeCount={1:0,2:0,3:0,4:0,5:0,6:0};
+    const jobCount={};
+    records.forEach(r=>{
+      typeCount[r.type]++;
+      r.jobs.forEach(j=>{jobCount[j]=(jobCount[j]||0)+1;});
+    });
+
+    const names={1:'🧭 主理人型',2:'🔬 专业玩家型',3:'📋 秩序控型',4:'🤝 氛围组型',5:'🌱 自然治愈型',6:'🔧 手作匠心型'};
+    const total=records.length;
+    const maxT=Math.max(...Object.values(typeCount),1);
+
+    const typeRows=Object.keys(typeCount).sort((a,b)=>typeCount[b]-typeCount[a]).map(k=>{
+      const n=typeCount[k], pct=(n/total*100).toFixed(1);
+      const w=Math.round(n/maxT*100);
+      return `<tr>
+        <td>${names[k]}</td>
+        <td class="num">${n}</td>
+        <td class="num">${pct}%</td>
+        <td style="width:38%;"><div class="bar-mini"><i style="width:${w}%"></i></div></td>
+      </tr>`;
+    }).join('');
+
+    const jobArr=Object.keys(jobCount).map(k=>({k,n:jobCount[k]})).sort((a,b)=>b.n-a.n);
+    const maxJ=Math.max(...jobArr.map(x=>x.n),1);
+    const jobRows=jobArr.map(x=>{
+      const w=Math.round(x.n/maxJ*100);
+      return `<tr>
+        <td>${esc(x.k)}</td>
+        <td class="num">${x.n}</td>
+        <td style="width:38%;"><div class="bar-mini"><i style="width:${w}%"></i></div></td>
+      </tr>`;
+    }).join('');
+
+    area.innerHTML=`
+      <div class="card">
+        <div class="sec-title">② 总览</div>
+        <div class="stat-grid">
+          <div class="stat-cell"><div class="k">有效提交</div><div class="v">${total}</div></div>
+          <div class="stat-cell"><div class="k">最热主类型</div><div class="v" style="font-size:16px;padding-top:4px;">${names[Object.keys(typeCount).sort((a,b)=>typeCount[b]-typeCount[a])[0]]}</div></div>
+          <div class="stat-cell"><div class="k">出现职业数</div><div class="v">${jobArr.length}</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">③ 六大类型分布</div>
+        <table><thead><tr><th>类型</th><th style="text-align:right;">人数</th><th style="text-align:right;">占比</th><th>分布</th></tr></thead>
+        <tbody>${typeRows}</tbody></table>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">④ 职业提名排行</div>
+        <table><thead><tr><th>职业</th><th style="text-align:right;">出现次数</th><th>分布</th></tr></thead>
+        <tbody>${jobRows}</tbody></table>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">⑤ 导出</div>
+        <button class="ghost" id="exportBtn">导出 CSV（可直接用 Excel 打开）</button>
+      </div>`;
+
+    document.getElementById('exportBtn').addEventListener('click',()=>{
+      let csv='类型,人数,占比\n';
+      Object.keys(typeCount).forEach(k=>{
+        csv+=`${names[k].replace(/[^\u4e00-\u9fa5]/g,'')},${typeCount[k]},${(typeCount[k]/total*100).toFixed(1)}%\n`;
+      });
+      csv+='\n职业,出现次数\n';
+      jobArr.forEach(x=>{csv+=`${x.k},${x.n}\n`;});
+      const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='职业探索统计_'+new Date().toISOString().slice(0,10)+'.csv';
+      a.click();
+      toast('CSV 已导出 ✓');
+    });
+  });
+}
+
+/* =====================================================================
+   启动
+   ===================================================================== */
+if(location.search.indexOf('admin=1')>-1 || location.hash==='#admin'){
+  renderAdmin();
+}else{
+  renderIntro();
+}
+</script>
+</body>
+</html>
